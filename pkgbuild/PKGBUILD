@@ -1,0 +1,25 @@
+# Local build from this working tree: `bin/install`.
+pkgname=rumo
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="What's left to do in each project, from its TODO.md, with git, CI and a compass in the Omarchy bar"
+arch=('x86_64' 'aarch64')
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'git')
+optdepends=('github-cli: CI status from GitHub Actions'
+            'xdg-terminal-exec: open Claude Code and terminals in a project')
+makedepends=('gcc' 'make')
+options=('!debug')
+install=rumo.install
+source=()
+sha256sums=()
+
+build() {
+  cd "$startdir/.."
+  ./bin/build
+}
+
+package() {
+  cd "$startdir/.."
+  ./bin/package-files "$pkgdir"
+}

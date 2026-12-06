@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "rumo.bar",
+  "name": "Rumo",
+  "version": "0.1.0",
+  "author": "rumo",
+  "license": "GPL-3.0-or-later",
+  "description": "A compass with a green dot when every project is done and a yellow one while work is open; opens rumo.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Rumo",
+    "description": "Compass for your projects' TODO.md: green when nothing is open, yellow while something is. Left click opens rumo.",
+    "category": "Productivity",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "showCount": false
+    },
+    "schema": [
+      { "key": "showCount", "type": "boolean", "label": "Show the number of open items", "defaultValue": false }
+    ]
+  }
+}

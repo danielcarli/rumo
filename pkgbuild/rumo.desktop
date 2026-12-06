@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Rumo
+Name[pt]=Rumo
+Name[pt_BR]=Rumo
+Comment=What's left to do in each project
+Comment[pt]=O que falta fazer em cada projeto
+Comment[pt_BR]=O que falta fazer em cada projeto
+Exec=rumo open
+Icon=rumo
+Terminal=false
+Categories=Development;ProjectManagement;
+Keywords=todo;tasks;projects;git;claude;
+StartupWMClass=rumo

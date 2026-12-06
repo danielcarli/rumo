@@ -1,0 +1,5 @@
+{
+  "tooltip.clear": "rumo · tudo em dia em todos os projetos",
+  "tooltip.open": { "one": "rumo · %1 item por fazer", "other": "rumo · %1 itens por fazer" },
+  "tooltip.missing": "rumo não está instalado"
+}

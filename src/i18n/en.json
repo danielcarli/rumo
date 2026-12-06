@@ -1,0 +1,34 @@
+{
+  "%n changed": {
+    "one": "%n changed",
+    "other": "%n changed"
+  },
+  "%n min ago": {
+    "one": "%n min ago",
+    "other": "%n min ago"
+  },
+  "%n h ago": {
+    "one": "%n h ago",
+    "other": "%n h ago"
+  },
+  "%n days ago": {
+    "one": "%n day ago",
+    "other": "%n days ago"
+  },
+  "%n open": {
+    "one": "%n open",
+    "other": "%n open"
+  },
+  "%n to push": {
+    "one": "%n to push",
+    "other": "%n to push"
+  },
+  "%n to pull": {
+    "one": "%n to pull",
+    "other": "%n to pull"
+  },
+  "%n projects": {
+    "one": "%n project",
+    "other": "%n projects"
+  }
+}

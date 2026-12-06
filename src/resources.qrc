@@ -1,0 +1,18 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/Main.qml</file>
+        <file>qml/Compass.qml</file>
+        <file>qml/Pal.qml</file>
+        <file>qml/Pill.qml</file>
+        <file>qml/ProjectCard.qml</file>
+        <file>qml/SectionLabel.qml</file>
+        <file>qml/qmldir</file>
+        <file>i18n/en.json</file>
+        <file>i18n/pt.json</file>
+        <file>skill/SKILL.md</file>
+        <file>fonts/BarlowCondensed-Medium.ttf</file>
+        <file>fonts/BarlowCondensed-SemiBold.ttf</file>
+        <file>fonts/IBMPlexMono-Regular.ttf</file>
+        <file>fonts/SpaceGrotesk.ttf</file>
+    </qresource>
+</RCC>

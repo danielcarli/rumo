@@ -1,0 +1,16 @@
+#!/bin/sh
+# Installs a built rumo into a package root ($1).
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+DEST="$1"
+cd "$ROOT"
+install -Dm755 build/rumo "$DEST/usr/bin/rumo"
+install -Dm644 LICENSE "$DEST/usr/share/licenses/rumo/LICENSE"
+install -Dm644 NOTICE.md "$DEST/usr/share/licenses/rumo/NOTICE.md"
+for f in src/fonts/OFL-*.txt; do install -Dm644 "$f" "$DEST/usr/share/licenses/rumo/$(basename "$f")"; done
+install -Dm644 pkgbuild/rumo.svg "$DEST/usr/share/icons/hicolor/scalable/apps/rumo.svg"
+install -Dm644 pkgbuild/rumo.desktop "$DEST/usr/share/applications/rumo.desktop"
+install -Dm644 pkgbuild/rumo-bar.desktop "$DEST/etc/xdg/autostart/rumo-bar.desktop"
+install -d "$DEST/usr/share/rumo/bar-plugin/i18n"
+install -m644 bar-plugin/manifest.json bar-plugin/Panel.qml "$DEST/usr/share/rumo/bar-plugin/"
+install -m644 bar-plugin/i18n/*.json "$DEST/usr/share/rumo/bar-plugin/i18n/"

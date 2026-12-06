@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=rumo bar widget
+Comment=Puts the rumo compass in the Omarchy bar, and keeps it up to date
+Exec=rumo install-bar --wait
+NoDisplay=true
+Terminal=false
+X-GNOME-Autostart-Delay=3
