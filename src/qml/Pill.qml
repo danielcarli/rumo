@@ -27,7 +27,7 @@ Rectangle {
             font.letterSpacing: 1.2; font.capitalization: Font.AllUppercase
         }
         Text {
-            visible: pill.key !== ""
+            visible: pill.key !== "" && !win.narrow
             anchors.verticalCenter: parent.verticalCenter
             text: pill.key
             color: Pal.faint

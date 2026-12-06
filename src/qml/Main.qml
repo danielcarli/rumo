@@ -7,8 +7,8 @@ ApplicationWindow {
     id: win
     width: 1180
     height: 760
-    minimumWidth: 760
-    minimumHeight: 520
+    minimumWidth: 560
+    minimumHeight: 480
     visible: true
     title: "rumo"
     color: Pal.bg
@@ -18,6 +18,9 @@ ApplicationWindow {
     Material.roundedScale: theme.radius
 
     property bool helpVisible: false
+    // Tiled beside another window the app is often under 900 px wide: the
+    // sidebar shrinks and the four tiles wrap into two rows.
+    readonly property bool narrow: width < 900
     property int selected: 0          // the selected item's number
     property int editing: 0           // the item being renamed, if any
     property int confirmRemove: 0
@@ -177,7 +180,7 @@ ApplicationWindow {
 
                 // Sidebar: every project under the root.
                 ColumnLayout {
-                    readonly property int sideWidth: win.width < 980 ? 250 : 290
+                    readonly property int sideWidth: win.narrow ? 200 : win.width < 1100 ? 240 : 290
                     Layout.preferredWidth: sideWidth
                     Layout.minimumWidth: sideWidth
                     Layout.maximumWidth: sideWidth
@@ -244,19 +247,22 @@ ApplicationWindow {
                         }
                         Pill { text: "Claude"; key: "C"; onClicked: workspace.openClaude(win.selected) }
                         Pill { text: "TODO.md"; key: "T"; onClicked: workspace.openTodo() }
-                        Pill { text: qsTr("Terminal"); key: "F"; visible: win.width > 1000; onClicked: workspace.openFolder() }
+                        Pill { text: qsTr("Terminal"); key: "F"; visible: win.width > 1100; onClicked: workspace.openFolder() }
                         Pill { text: "GitHub"; key: "G"; enabledLook: win.project && win.project.github !== ""; onClicked: workspace.openGitHub() }
                     }
 
                     // Progress, git, last commit, CI.
-                    RowLayout {
+                    GridLayout {
                         Layout.fillWidth: true
                         Layout.fillHeight: false
-                        Layout.preferredHeight: 104
-                        spacing: 12
+                        columns: win.narrow ? 2 : 4
+                        rowSpacing: 12
+                        columnSpacing: 12
 
                         Rectangle {
-                            Layout.preferredWidth: 220; Layout.fillHeight: true
+                            Layout.preferredWidth: win.narrow ? 0 : 220
+                            Layout.fillWidth: win.narrow
+                            Layout.preferredHeight: 104
                             radius: theme.radius; color: Pal.cream
                             readonly property int open: win.project ? win.project.open : 0
                             readonly property int done: win.project ? win.project.done : 0
@@ -289,7 +295,7 @@ ApplicationWindow {
                         Repeater {
                             model: 3
                             Rectangle {
-                                Layout.fillWidth: true; Layout.fillHeight: true
+                                Layout.fillWidth: true; Layout.preferredWidth: 0; Layout.preferredHeight: 104
                                 radius: theme.radius; color: Pal.panel; border.color: Pal.lineSoft
                                 readonly property var p: win.project || {}
                                 SectionLabel {
