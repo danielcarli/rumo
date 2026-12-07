@@ -16,7 +16,7 @@ jobs:
         run: |
           pacman -Syu --noconfirm --needed base-devel git qt6-base qt6-declarative qt6-wayland
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Build
         run: bin/build
