@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Omarchy is Arch, so build against the same Qt it ships.
+    container: archlinux:latest
+    steps:
+      - name: Install build tools and Qt
+        run: |
+          pacman -Syu --noconfirm --needed base-devel git qt6-base qt6-declarative qt6-wayland
+
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: bin/build
+
+      - name: Test
+        run: |
+          git config --global user.name ci
+          git config --global user.email ci@example.invalid
+          git config --global --add safe.directory '*'
+          bin/test
+
+      - name: Try the command line
+        run: |
+          mkdir -p /tmp/work/demo
+          git -C /tmp/work/demo init -q
+          export RUMO_ROOT=/tmp/work
+          build/rumo init demo
+          build/rumo add demo "First step"
+          build/rumo done demo 1
+          build/rumo list --json
